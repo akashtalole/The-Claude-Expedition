@@ -1,0 +1,102 @@
+site_name: The Claude Expedition
+site_description: >-
+  A hands-on security workshop for AI agents built with Claude. Break
+  intentionally vulnerable agents, then defend them, mapped to the OWASP Top 10
+  for Agentic Applications (2026).
+site_url: https://akashtalole.github.io/The-Claude-Expedition/
+repo_url: https://github.com/akashtalole/The-Claude-Expedition
+repo_name: akashtalole/The-Claude-Expedition
+edit_uri: edit/main/docs/
+copyright: MIT licensed. Not an official Anthropic or OWASP project.
+
+theme:
+  name: material
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-night, name: Switch to dark mode }
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-sunny, name: Switch to light mode }
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - search.highlight
+    - search.suggest
+    - toc.follow
+
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - Home: index.md
+  - Prerequisites: prerequisites.md
+  - The Journey:
+      - Base Camp: base-camp.md
+      - "Camp 1: Goal Integrity": camps/camp-1-goal-integrity.md
+      - "Camp 2: Tool Guardrails": camps/camp-2-tool-guardrails.md
+      - "Camp 3: Identity": camps/camp-3-identity.md
+      - "Camp 4: Supply Chain": camps/camp-4-supply-chain.md
+      - "Camp 5: Multi-Agent": camps/camp-5-multi-agent.md
+      - "Camp 6: Trust & Rogue Agents": camps/camp-6-trust-and-rogue.md
+      - The Summit: summit.md
+  - Field Guide:
+      - field-guide/index.md
+      - Start here: field-guide/start-here.md
+      - "ASI01 Agent Goal Hijack": field-guide/asi01-agent-goal-hijack.md
+      - "ASI02 Tool Misuse": field-guide/asi02-tool-misuse.md
+      - "ASI03 Identity & Privilege Abuse": field-guide/asi03-identity-privilege-abuse.md
+      - "ASI04 Agentic Supply Chain": field-guide/asi04-supply-chain.md
+      - "ASI05 Unexpected Code Execution": field-guide/asi05-unexpected-code-execution.md
+      - "ASI06 Memory & Context Poisoning": field-guide/asi06-memory-context-poisoning.md
+      - "ASI07 Insecure Inter-Agent Comms": field-guide/asi07-inter-agent-communication.md
+      - "ASI08 Cascading Failures": field-guide/asi08-cascading-failures.md
+      - "ASI09 Human-Agent Trust Exploitation": field-guide/asi09-human-agent-trust.md
+      - "ASI10 Rogue Agents": field-guide/asi10-rogue-agents.md
+      - Hardening Claude Code & the Agent SDK: field-guide/claude-code-hardening.md
+      - Baseline checklist: field-guide/checklist.md
+  - Contributing: contributing.md

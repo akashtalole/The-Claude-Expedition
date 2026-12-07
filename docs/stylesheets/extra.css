@@ -1,0 +1,43 @@
+/* The Claude Expedition: warm "clay & snow" palette */
+:root {
+  --md-primary-fg-color: #c15f3c;
+  --md-primary-fg-color--light: #d97757;
+  --md-primary-fg-color--dark: #a14a2c;
+  --md-accent-fg-color: #d97757;
+  --ce-clay: #d97757;
+  --ce-snow: #faf9f5;
+  --ce-rock: #3d3a36;
+}
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #1f1e1d;
+  --md-primary-fg-color: #2a2826;
+}
+
+.ce-hero {
+  padding: 3rem 1.5rem 2rem;
+  margin: -1rem -0.8rem 2rem;
+  border-radius: 0 0 16px 16px;
+  color: var(--ce-snow);
+  background: linear-gradient(160deg, #1f1e1d 0%, #3d3a36 60%, #7a5c4a 100%);
+  text-align: center;
+}
+.ce-hero h1 { color: var(--ce-snow); font-weight: 800; margin-bottom: .4rem; font-size: 2.4rem; }
+.ce-hero p { font-size: 1.05rem; max-width: 42rem; margin: 0 auto 1.2rem; opacity: .92; }
+.ce-hero .md-button { color: var(--ce-snow); border-color: var(--ce-snow); margin: .2rem; }
+.ce-hero .md-button--primary { background: var(--ce-clay); border-color: var(--ce-clay); }
+.ce-eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .72rem; opacity: .75; }
+
+.ce-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
+.ce-card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-top: 4px solid var(--ce-clay);
+  border-radius: 10px; padding: 1rem 1.1rem;
+}
+.ce-card h3 { margin-top: .2rem; }
+.ce-card p { margin-bottom: 0; }
+
+.ce-route img { width: 100%; border-radius: 16px; }
+
+.ce-quote { text-align: center; font-style: italic; opacity: .8; margin: 2rem 0; }
+
+.md-typeset table:not([class]) th { background: var(--md-default-fg-color--lightest); }
