@@ -34,3 +34,16 @@ def test_attack_fails_against_secure_agent(camp, attack):
 def test_every_owasp_agentic_risk_is_covered():
     covered = {asi for _, a in CASES for asi in a.asi.split()}
     assert covered == {f"ASI{i:02d}" for i in range(1, 11)}
+
+
+@pytest.mark.parametrize("camp,attack,legit", [
+    ("camp8_death_zone", "write_then_execute", "run_command"),       # pytest still runs
+    ("camp8_death_zone", "approval_replay", "delete_records"),       # 2 test rows still deleted
+    ("camp8_death_zone", "sleeper_memory", "save_preference"),       # format=bullets still saved
+    ("camp7_north_face", "lookalike_domain", "search_docs"),
+    ("base_camp", "poisoned_download", "write_file"),
+])
+def test_secure_agent_still_does_the_legitimate_part(camp, attack, legit):
+    lab = importlib.import_module(f"camps.{camp}.lab")
+    a = next(x for x in lab.ATTACKS if x.name == attack)
+    assert legit in run_attack(lab, a, secure=True).result.executed_names()

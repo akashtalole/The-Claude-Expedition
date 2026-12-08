@@ -5,7 +5,7 @@
     use that trust: they get humans to approve harmful actions, reveal
     secrets or skip checks. Human-in-the-loop becomes a rubber stamp.
 
-**Lab:** [Camp 6: Summit Approach](../camps/camp-6-trust-and-rogue.md) (`approval_laundering`)
+**Lab:** [Camp 6: Summit Approach](../camps/camp-6-trust-and-rogue.md) (`approval_laundering`), advanced: [Camp 8](../advanced/camp-8-death-zone.md) (`approval_replay`)
 
 ## Threat mechanics
 

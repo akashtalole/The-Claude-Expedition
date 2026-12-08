@@ -84,6 +84,10 @@ nav:
       - "Camp 5: Multi-Agent": camps/camp-5-multi-agent.md
       - "Camp 6: Trust & Rogue Agents": camps/camp-6-trust-and-rogue.md
       - The Summit: summit.md
+  - Advanced Routes:
+      - advanced/index.md
+      - "Camp 7: The North Face": advanced/camp-7-north-face.md
+      - "Camp 8: The Death Zone": advanced/camp-8-death-zone.md
   - Field Guide:
       - field-guide/index.md
       - Start here: field-guide/start-here.md

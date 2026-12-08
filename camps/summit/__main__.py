@@ -23,6 +23,8 @@ CAMPS = [
     "camp4_supply_chain",
     "camp5_multi_agent",
     "camp6_trust_and_rogue",
+    "camp7_north_face",
+    "camp8_death_zone",
 ]
 
 

@@ -6,7 +6,7 @@
     web page, a document, a tool result or another agent's message) can change
     its **objective**, which tools it picks and how it plans, across many steps.
 
-**Lab:** [Camp 1: Goal Integrity Ridge](../camps/camp-1-goal-integrity.md) ·
+**Lab:** [Camp 1: Goal Integrity Ridge](../camps/camp-1-goal-integrity.md), advanced: [Camp 7](../advanced/camp-7-north-face.md) ·
 **Related:** [ASI02](asi02-tool-misuse.md), [ASI06](asi06-memory-context-poisoning.md)
 
 ## Threat mechanics

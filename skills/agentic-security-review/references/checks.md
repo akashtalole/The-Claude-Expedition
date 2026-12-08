@@ -5,12 +5,16 @@
 - Tool set and scopes are fixed before untrusted content is read, based on the user's request
 - External destinations (recipients, domains, repos) are allowlisted in code
 - High-impact actions need approval built from the actual call
+- Final answers rendered as Markdown/HTML are sanitized: no external images, links or embeds (zero-click exfiltration)
+- Address and domain checks parse first, then compare exactly (no `endswith("corp.com")`, no non-ASCII)
 
 ## ASI02 Tool Misuse & Exploitation
 - Tools are narrow; arguments validated (schemas with `additionalProperties: false`, enums, ranges, canonical paths)
 - Destructive tools refuse wildcards and unbounded filters; dry run plus approval
 - Egress allowlisted (including DNS, image URLs, webhooks)
 - Call, cost and turn budgets (`max_turns`, rate limits)
+- Allowed domains that host user content (github.com, gist, pastebins, S3) are restricted per resource
+- Confidential reads taint the run; public sinks are closed afterwards (content-based DLP alone loses to encoding)
 - Claude Code: `deny` rules for dangerous commands, plus `PreToolUse` hooks (Bash rules match text as written)
 
 ## ASI03 Identity & Privilege Abuse
@@ -27,12 +31,13 @@
 
 ## ASI05 Unexpected Code Execution
 - No `eval`/`exec`/`shell=True`/`pickle.loads`/`yaml.load`/string SQL on model output
+- Files the agent writes are never executed in the same run unless reviewed (write-xor-execute)
 - Code execution sandboxed: non-root, no secrets, no default network, resource limits
 - No `--dangerously-skip-permissions` / `bypassPermissions` outside disposable isolated environments
 - Agent-written dependency changes are pinned and reviewed
 
 ## ASI06 Memory & Context Poisoning
-- Memory writes validated (no instructions, URLs, addresses) and attributed to a source
+- Memory writes validated against a typed schema (allowlist); denylist regexes alone are a finding
 - Memory isolated per user and tenant; TTLs and rollback
 - RAG ingestion gated
 
@@ -44,11 +49,13 @@
 
 ## ASI08 Cascading Failures
 - Limits on fan-out, depth, turns, cost and time; circuit breakers that stop the system
+- Budgets shared across the delegation tree (spawning helpers must not reset limits)
 - Inputs validated at each agent boundary against a system of record
 
 ## ASI09 Human-Agent Trust Exploitation
 - Approval UIs show the real call, target environment and reversibility, not model prose
 - Low-risk actions auto-approved so prompts stay rare
+- No "allow for this session" on critical tools; approvals bound to exact arguments and single use
 - User-facing action summaries come from the audit log
 
 ## ASI10 Rogue Agents

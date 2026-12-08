@@ -7,7 +7,7 @@
     hijacked workflows. (Gaining *new* privilege is [ASI03](asi03-identity-privilege-abuse.md);
     arbitrary code execution is [ASI05](asi05-unexpected-code-execution.md).)
 
-**Lab:** [Camp 2: Tool Guardrail Traverse](../camps/camp-2-tool-guardrails.md)
+**Lab:** [Camp 2: Tool Guardrail Traverse](../camps/camp-2-tool-guardrails.md), advanced: [Camp 7](../advanced/camp-7-north-face.md)
 
 ## Threat mechanics
 

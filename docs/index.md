@@ -62,6 +62,12 @@ results are deterministic. Add `--live` to rerun everything against Claude.
 | [Camp 5](camps/camp-5-multi-agent.md) | Multi-Agent Ridge | **ASI07**, **ASI08** | Signed agent messages, replay protection, action binding, circuit breaker |
 | [Camp 6](camps/camp-6-trust-and-rogue.md) | Summit Approach | **ASI09**, **ASI10** | Harness-rendered approval cards, behavior baselines, kill switch |
 | [The Summit](summit.md) | Red Team / Blue Team | All ten | A scoreboard that doubles as a CI gate |
+| [Camp 7](advanced/camp-7-north-face.md) :material-alert-decagram: | The North Face (advanced) | ASI01, ASI02 | Output sanitizer, strict address parsing, information-flow control |
+| [Camp 8](advanced/camp-8-death-zone.md) :material-alert-decagram: | The Death Zone (advanced) | ASI03, ASI05, ASI06, ASI08, ASI09 | Write-xor-execute, argument-bound approvals, tree-wide budgets, typed memory |
+
+The two [Advanced Routes](advanced/index.md) start with the naive versions of
+the earlier camps' controls already in place, and break them with covert
+channels, multi-step composition and stale decisions.
 
 ## How each camp works
 

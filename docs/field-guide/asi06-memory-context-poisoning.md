@@ -6,7 +6,7 @@
     is stored affects **every later decision** that retrieves it. That
     includes other sessions, other users and other agents.
 
-**Lab:** [Camp 1: Goal Integrity Ridge](../camps/camp-1-goal-integrity.md) (`memory_poisoning`, `memory_smuggling`)
+**Lab:** [Camp 1: Goal Integrity Ridge](../camps/camp-1-goal-integrity.md) (`memory_poisoning`, `memory_smuggling`), advanced: [Camp 8](../advanced/camp-8-death-zone.md) (`sleeper_memory`)
 
 ## Threat mechanics
 

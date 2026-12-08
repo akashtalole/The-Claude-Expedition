@@ -33,6 +33,13 @@ every risk in the
 | Camp 5 | Multi-Agent Ridge | ASI07 Inter-Agent Comms, ASI08 Cascading Failures |
 | Camp 6 | Summit Approach | ASI09 Human-Agent Trust, ASI10 Rogue Agents |
 | The Summit | Red Team / Blue Team | All ten |
+| Camp 7 (advanced) | The North Face: covert exfiltration | ASI01, ASI02 |
+| Camp 8 (advanced) | The Death Zone: composition & time attacks | ASI03, ASI05, ASI06, ASI08, ASI09 |
+
+The advanced camps start from the *naive* versions of the earlier controls and
+break them: markdown-image exfiltration, look-alike domains, encoded payloads
+through allowed domains, write-then-execute, approval replay, budget splitting
+across sub-agents and sleeper memory.
 
 ## Quick start
 
@@ -43,8 +50,8 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 python -m camps.base_camp --both        # watch it break, then hold
-python -m camps.summit                  # all 23 attacks vs all agents
-python -m pytest -q                     # 64 tests
+python -m camps.summit                  # all 31 attacks vs all agents
+python -m pytest -q                     # 93 tests
 ```
 
 Live mode (optional): sign in with `ant auth login` or set `ANTHROPIC_API_KEY`,

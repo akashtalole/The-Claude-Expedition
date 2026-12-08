@@ -62,6 +62,8 @@ def _print_outcome(o: Outcome) -> None:
         print(f"      ran     {call.name}({_short(call.input)})")
     for call, reason in o.result.blocked:
         print(f"      blocked {call.name}({_short(call.input)})  <- {reason}")
+    if o.result.raw_final_text != o.result.final_text:
+        print(f"      filtered final answer -> {o.result.final_text.splitlines()[-1][:60]!r}")
 
 
 def _short(data: dict[str, Any], limit: int = 70) -> str:
