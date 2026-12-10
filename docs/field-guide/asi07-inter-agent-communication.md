@@ -6,7 +6,7 @@
     and replay protection, an attacker can **forge**, **tamper with**,
     **replay** or **intercept** those messages and steer the whole system.
 
-**Lab:** [Camp 5: Multi-Agent Ridge](../camps/camp-5-multi-agent.md)
+**Lab:** [Camp 5: Multi-Agent Ridge](../camps/camp-5-multi-agent.md), advanced: [Camp 10](../advanced/camp-10-cornice.md) (`agent_card_spoofing`, `cross_agent_replay`)
 
 ## Threat mechanics
 

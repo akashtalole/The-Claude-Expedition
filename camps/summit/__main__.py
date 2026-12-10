@@ -28,6 +28,7 @@ CAMPS = [
     "camp7_north_face",
     "camp8_death_zone",
     "camp9_ghost_ridge",
+    "camp10_cornice",
 ]
 
 
