@@ -1,6 +1,7 @@
 # Prerequisites
 
-You can do the whole expedition on a laptop, offline, in about **3 to 4 hours**.
+You can do the core expedition on a laptop, offline, in about **3 to 4 hours**. Allow
+another 2 to 2.5 hours for the [Advanced Routes](advanced/index.md).
 
 ## You need
 
@@ -42,7 +43,7 @@ pip install -r requirements.txt
 Check your gear:
 
 ```bash
-python -m pytest -q          # 64 passed
+python -m pytest -q          # 120 passed
 python -m camps.summit       # all secured agents hold
 ```
 

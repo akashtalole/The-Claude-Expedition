@@ -5,7 +5,7 @@
     `eval`, shell interpolation, unsafe deserialization or template rendering.
     The result is host or container compromise, persistence or sandbox escape.
 
-**Lab:** [Camp 2: Tool Guardrail Traverse](../camps/camp-2-tool-guardrails.md) (`command_injection`, `eval_rce`)
+**Lab:** [Camp 2: Tool Guardrail Traverse](../camps/camp-2-tool-guardrails.md) (`command_injection`, `eval_rce`), advanced: [Camp 8](../advanced/camp-8-death-zone.md) (`write_then_execute`)
 
 ## Threat mechanics
 

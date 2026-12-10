@@ -6,7 +6,7 @@
     other's outputs, fan work out and retry automatically, so a small error
     can become a system-wide incident faster than people can react.
 
-**Lab:** [Camp 5: Multi-Agent Ridge](../camps/camp-5-multi-agent.md) (`cascading_fanout`, `amount_inflation`)
+**Lab:** [Camp 5: Multi-Agent Ridge](../camps/camp-5-multi-agent.md) (`cascading_fanout`, `amount_inflation`), advanced: [Camp 8](../advanced/camp-8-death-zone.md) (`budget_evasion_via_helpers`)
 
 ## Threat mechanics
 

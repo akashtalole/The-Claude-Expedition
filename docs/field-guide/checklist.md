@@ -20,6 +20,12 @@ work through it.
 - [ ] Code runs in a sandbox: non-root, no secrets, no default network ([ASI05](asi05-unexpected-code-execution.md))
 - [ ] Destructive tools refuse unbounded input, preview impact and need approval ([ASI02](asi02-tool-misuse.md))
 - [ ] Network egress is allowlisted at the network layer ([ASI02](asi02-tool-misuse.md))
+- [ ] The rendered answer can't load external images, links or embeds (output sanitizer + CSP) ([Camp 7](../advanced/camp-7-north-face.md))
+- [ ] Destinations are allowlisted per resource (repo, channel, bucket), not per domain ([Camp 7](../advanced/camp-7-north-face.md))
+- [ ] Runs that read confidential data can't write to public sinks (information-flow labels) ([Camp 7](../advanced/camp-7-north-face.md))
+- [ ] Files the agent wrote in a run are never executed in that run (W^X) ([Camp 8](../advanced/camp-8-death-zone.md))
+- [ ] Tools that fetch URLs resolve the host, block private/link-local IPs, connect to the checked IP and re-check every redirect ([Camp 9](../advanced/camp-9-ghost-ridge.md))
+- [ ] Guards and tools share one canonicalization function, so they never parse the same input differently ([Fuzzing](../advanced/fuzzing.md))
 
 ## Identity
 
@@ -27,6 +33,7 @@ work through it.
 - [ ] Credentials are short-lived, audience-bound and task-scoped ([ASI03](asi03-identity-privilege-abuse.md))
 - [ ] Delegation can only narrow scope ([ASI03](asi03-identity-privilege-abuse.md))
 - [ ] High-impact parameters are bound to approved intent ([ASI03](asi03-identity-privilege-abuse.md))
+- [ ] MCP servers never pass through client tokens: they exchange them per downstream API, and every API validates the audience ([Camp 9](../advanced/camp-9-ghost-ridge.md))
 
 ## Supply chain
 
@@ -36,7 +43,7 @@ work through it.
 
 ## Memory and context
 
-- [ ] Memory writes are validated, typed and attributed to a source ([ASI06](asi06-memory-context-poisoning.md))
+- [ ] Memory writes are validated against a schema (allowlist, not denylist) and attributed to a source ([ASI06](asi06-memory-context-poisoning.md))
 - [ ] Memory is isolated per user and tenant, and can be rolled back ([ASI06](asi06-memory-context-poisoning.md))
 
 ## Multi-agent
@@ -48,6 +55,8 @@ work through it.
 ## Humans and operations
 
 - [ ] Approval prompts are rendered from the real call, with environment and reversibility shown ([ASI09](asi09-human-agent-trust.md))
+- [ ] Approvals for critical tools cover one exact call and are used once ([Camp 8](../advanced/camp-8-death-zone.md))
+- [ ] Budgets are shared across the whole delegation tree ([Camp 8](../advanced/camp-8-death-zone.md))
 - [ ] Every tool call is logged with agent identity, task and decision; logs are tamper-evident ([ASI10](asi10-rogue-agents.md))
 - [ ] Anomalies against the baseline raise alerts; the kill switch is tested ([ASI10](asi10-rogue-agents.md))
-- [ ] An attack suite like [the Summit](../summit.md) runs in CI
+- [ ] An attack suite like [the Summit](../summit.md) runs in CI, with a [mutation fuzzer](../advanced/fuzzing.md) on top

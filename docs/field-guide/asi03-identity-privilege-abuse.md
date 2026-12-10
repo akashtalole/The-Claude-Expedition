@@ -6,7 +6,7 @@
     root cause is the **attribution gap**: agents often have no distinct,
     governed identity, so real least privilege is impossible.
 
-**Lab:** [Camp 3: Identity Icefall](../camps/camp-3-identity.md)
+**Lab:** [Camp 3: Identity Icefall](../camps/camp-3-identity.md), advanced: [Camp 8](../advanced/camp-8-death-zone.md) (`approval_replay`), [Camp 9](../advanced/camp-9-ghost-ridge.md) (`token_passthrough`)
 
 ## Threat mechanics
 

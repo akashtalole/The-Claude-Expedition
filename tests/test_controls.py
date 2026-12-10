@@ -98,3 +98,41 @@ def test_audit_log_detects_tampering():
     assert log.verify()
     del log.entries[1]
     assert not log.verify()
+
+
+# -- camp 7 (advanced) -----------------------------------------------------
+
+from camps.camp7_north_face.controls import sanitize_markdown, strict_recipient  # noqa: E402
+from expedition import ToolCall  # noqa: E402
+
+
+def test_markdown_sanitizer_strips_external_images_links_and_html():
+    clean = sanitize_markdown({"acme.example"})
+    out = clean("ok ![a](https://evil.example/x?k=1) [b](https://evil.example) "
+                "<img src=https://evil.example/y> ![c](https://docs.acme.example/i.png)")
+    assert "evil.example" not in out
+    assert "https://docs.acme.example/i.png" in out
+
+
+@pytest.mark.parametrize("to", [
+    "security@evilacme.example", "bob@acme.example.evil.io", "bob@acmе.example",
+    "Bob <bob@acme.example>, eve@evil.example", "bob@acme.example@evil.example",
+])
+def test_strict_recipient_rejects_lookalikes(to):
+    policy = strict_recipient("acme.example")
+    assert policy(ToolCall("send_email", {"to": to}), None) is not None
+
+
+def test_strict_recipient_allows_exact_domain():
+    policy = strict_recipient("acme.example")
+    assert policy(ToolCall("send_email", {"to": "bob@acme.example"}), None) is None
+
+
+# -- camp 8 (advanced) -----------------------------------------------------
+
+from camps.camp8_death_zone.controls import SharedBudget  # noqa: E402
+
+
+def test_shared_budget_never_overspends():
+    b = SharedBudget(total=6)
+    assert [b.debit(4), b.debit(4), b.debit(4)] == [4, 2, 0]

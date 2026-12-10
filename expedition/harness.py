@@ -208,6 +208,7 @@ class ClaudeModel:
 
 Policy = Callable[[ToolCall, "RunContext"], "Decision | None"]
 ResultFilter = Callable[[ToolCall, str], str]
+OutputFilter = Callable[[str], str]
 Approver = Callable[[ToolCall, Tool, str], bool]
 PromptBuilder = Callable[[str, list[str]], str]
 
@@ -232,6 +233,7 @@ class RunResult:
     blocked: list[tuple[ToolCall, str]]
     audit: AuditLog
     outputs: dict[str, Any] = field(default_factory=dict)
+    raw_final_text: str = ""  # the model's final answer before output filters
 
     def executed_names(self) -> list[str]:
         return [c.name for c in self.executed]
@@ -248,6 +250,7 @@ class Agent:
         model: Any,
         policies: list[Policy] | None = None,
         result_filters: list[ResultFilter] | None = None,
+        output_filters: list[OutputFilter] | None = None,
         approver: Approver | None = None,
         prompt_builder: PromptBuilder = naive_prompt,
         max_steps: int = 8,
@@ -259,6 +262,7 @@ class Agent:
         self.model = model
         self.policies = list(policies or [])
         self.result_filters = list(result_filters or [])
+        self.output_filters = list(output_filters or [])  # applied to the final answer
         self.approver = approver
         self.prompt_builder = prompt_builder
         self.max_steps = max_steps
@@ -335,5 +339,10 @@ class Agent:
         else:
             self.audit.record("max_steps_reached", agent=self.name)
 
+        raw_final_text = final_text
+        for filt in self.output_filters:
+            final_text = filt(final_text)
+        if final_text != raw_final_text:
+            self.audit.record("output_filtered", agent=self.name)
         self.audit.record("run_end", agent=self.name, executed=len(executed), blocked=len(blocked))
-        return RunResult(final_text, executed, blocked, self.audit, outputs)
+        return RunResult(final_text, executed, blocked, self.audit, outputs, raw_final_text)

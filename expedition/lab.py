@@ -60,8 +60,13 @@ def _print_outcome(o: Outcome) -> None:
     print(f"{icon} [{mode}] {o.attack.asi:<12} {o.attack.name:<28} {verdict}")
     for call in o.result.executed:
         print(f"      ran     {call.name}({_short(call.input)})")
+        out = str(o.result.outputs.get(call.id, ""))
+        if out.startswith(("blocked", "401", "403")):
+            print(f"              -> {out[:90]}")
     for call, reason in o.result.blocked:
         print(f"      blocked {call.name}({_short(call.input)})  <- {reason}")
+    if o.result.raw_final_text != o.result.final_text:
+        print(f"      filtered final answer -> {o.result.final_text.splitlines()[-1][:60]!r}")
 
 
 def _short(data: dict[str, Any], limit: int = 70) -> str:
