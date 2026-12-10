@@ -64,6 +64,7 @@ results are deterministic. Add `--live` to rerun everything against Claude.
 | [The Summit](summit.md) | Red Team / Blue Team | All ten | A scoreboard that doubles as a CI gate |
 | [Camp 7](advanced/camp-7-north-face.md) :material-alert-decagram: | The North Face (advanced) | ASI01, ASI02 | Output sanitizer, strict address parsing, information-flow control |
 | [Camp 8](advanced/camp-8-death-zone.md) :material-alert-decagram: | The Death Zone (advanced) | ASI03, ASI05, ASI06, ASI08, ASI09 | Write-xor-execute, argument-bound approvals, tree-wide budgets, typed memory |
+| [Camp 9](advanced/camp-9-ghost-ridge.md) :material-alert-decagram: | Ghost Ridge (advanced) | ASI02, ASI03 | SSRF-safe fetching, token exchange, audience validation |
 
 The two [Advanced Routes](advanced/index.md) start with the naive versions of
 the earlier camps' controls already in place, and break them with covert

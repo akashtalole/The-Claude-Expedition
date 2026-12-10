@@ -20,7 +20,15 @@ jobs:
       - name: Unit tests and attack suite
         run: python -m pytest -q
       - name: Summit gate (no secured agent may be breached)
-        run: python -m camps.summit
+        run: python -m camps.summit --json summit.json
+      - name: Mutation fuzzer (encoding tricks must not bypass controls)
+        run: python -m expedition.fuzz
+      - name: Upload summit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: summit-report
+          path: summit.json
 
   docs:
     runs-on: ubuntu-latest

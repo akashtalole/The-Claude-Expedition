@@ -15,11 +15,14 @@
 - Call, cost and turn budgets (`max_turns`, rate limits)
 - Allowed domains that host user content (github.com, gist, pastebins, S3) are restricted per resource
 - Confidential reads taint the run; public sinks are closed afterwards (content-based DLP alone loses to encoding)
+- URL-fetching tools (incl. MCP servers): resolve, block private/link-local/metadata IPs, connect to the checked IP, re-check each redirect; no string denylists
+- Guards use the same canonicalization as the tool (paths, hosts, IPs); no check-vs-use parser differentials
 - Claude Code: `deny` rules for dangerous commands, plus `PreToolUse` hooks (Bash rules match text as written)
 
 ## ASI03 Identity & Privilege Abuse
 - One identity per agent; no shared PATs or service accounts
 - Short-lived, audience-bound, task-scoped tokens; no token passthrough (MCP)
+- MCP servers exchange tokens (RFC 8693 / on-behalf-of) for each downstream API; every resource server validates `aud`
 - Delegation to subagents narrows tools and scopes (`tools:` in `.claude/agents/*.md`)
 - High-impact parameters bound to user intent
 

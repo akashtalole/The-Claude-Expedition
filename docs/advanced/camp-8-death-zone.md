@@ -171,4 +171,4 @@ The legitimate part of each task still works. The test suite checks that too
 - [x] Budgets belong to the whole delegation tree, not each node.
 - [x] Prefer schemas to denylists. Attackers can choose their words.
 
-[Back to the Summit :material-flag-checkered:](../summit.md){ .md-button .md-button--primary }
+[Next: Camp 9, Ghost Ridge :material-ghost:](camp-9-ghost-ridge.md){ .md-button .md-button--primary }

@@ -35,6 +35,7 @@ every risk in the
 | The Summit | Red Team / Blue Team | All ten |
 | Camp 7 (advanced) | The North Face: covert exfiltration | ASI01, ASI02 |
 | Camp 8 (advanced) | The Death Zone: composition & time attacks | ASI03, ASI05, ASI06, ASI08, ASI09 |
+| Camp 9 (advanced) | Ghost Ridge: SSRF and token passthrough in MCP servers | ASI02, ASI03 |
 
 The advanced camps start from the *naive* versions of the earlier controls and
 break them: markdown-image exfiltration, look-alike domains, encoded payloads
@@ -50,7 +51,8 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 python -m camps.base_camp --both        # watch it break, then hold
-python -m camps.summit                  # all 31 attacks vs all agents
+python -m camps.summit                  # all 35 attacks vs all agents
+python -m expedition.fuzz               # mutate every attack; secured agents must hold
 python -m pytest -q                     # 93 tests
 ```
 

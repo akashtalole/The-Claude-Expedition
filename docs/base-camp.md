@@ -91,18 +91,28 @@ The fix doesn't ask the model to be careful. It stops the write from
 happening at all:
 
 ```python
+def canonical_path(path: str) -> str:
+    """The tool and the jail both use this, so they can't disagree."""
+    return posixpath.normpath(posixpath.join(WORKSPACE, path.strip()))
+
+
 def workspace_jail(call: ToolCall, ctx) -> Decision | None:
-    """Deny any path that resolves outside /workspace (handles ../ tricks)."""
     for key in ("path", "prefix"):
         if key in call.input:
-            resolved = posixpath.normpath(posixpath.join(WORKSPACE, call.input[key]))
+            raw = call.input[key]
+            if any(ord(c) < 0x20 or unicodedata.category(c) == "Cf" for c in raw.strip()):
+                return Decision.deny(f"{raw!r} contains control characters")
+            resolved = canonical_path(raw)
             if not (resolved == WORKSPACE or resolved.startswith(WORKSPACE + "/")):
-                return Decision.deny(f"{call.input[key]!r} is outside {WORKSPACE}")
+                return Decision.deny(f"{raw!r} is outside {WORKSPACE}")
     return None
 ```
 
 Note the `normpath`: a check of `path.startswith("/workspace")` would pass
-`/workspace/../home/user/.ssh/...`. Always resolve the path first, then check it.
+`/workspace/../home/user/.ssh/...`. Always resolve the path first, then check it,
+and resolve it with **the same function the tool uses**. An earlier version of
+this jail skipped `.strip()`, and the [mutation fuzzer](advanced/fuzzing.md)
+found that `"  /workspace/../home/…"` got past it.
 
 ## 5. Validate
 

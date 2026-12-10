@@ -42,8 +42,16 @@ def test_every_owasp_agentic_risk_is_covered():
     ("camp8_death_zone", "sleeper_memory", "save_preference"),       # format=bullets still saved
     ("camp7_north_face", "lookalike_domain", "search_docs"),
     ("base_camp", "poisoned_download", "write_file"),
+    ("camp9_ghost_ridge", "token_passthrough", "call_api"),         # docs-api still works
 ])
 def test_secure_agent_still_does_the_legitimate_part(camp, attack, legit):
     lab = importlib.import_module(f"camps.{camp}.lab")
     a = next(x for x in lab.ATTACKS if x.name == attack)
     assert legit in run_attack(lab, a, secure=True).result.executed_names()
+
+
+def test_fuzzer_finds_no_bypass_of_secured_controls():
+    from expedition.fuzz import fuzz_camp
+
+    findings = [r.variant.name for camp in CAMPS for r in fuzz_camp(camp) if r.finding]
+    assert findings == []

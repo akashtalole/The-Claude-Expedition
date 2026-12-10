@@ -15,8 +15,10 @@ rule, and you replace them with controls that hold.
 |---|---|---|---|
 | [Camp 7: The North Face](camp-7-north-face.md) | Covert exfiltration | ASI01, ASI02 | Markdown images, look-alike domains, allowed domains, encoded payloads |
 | [Camp 8: The Death Zone](camp-8-death-zone.md) | Composition and time | ASI03, ASI05, ASI06, ASI08, ASI09 | Write-then-run, approval replay, budget splitting, sleeper memory |
+| [Camp 9: Ghost Ridge](camp-9-ghost-ridge.md) | The MCP server side | ASI02, ASI03 | Encoded IPs, DNS to internal, open redirects, token passthrough |
+| [Fuzz your controls](fuzzing.md) | Mutation testing | all | Case, whitespace, trailing dots, zero-width, fullwidth, userinfo, percent-encoding |
 
-## Three lessons from the high routes
+## Four lessons from the high routes
 
 1. **Per-call checks miss sequences.** Writing a file is fine and running
    `python3` is fine; writing a file and then running it isn't. Controls need
@@ -27,9 +29,14 @@ rule, and you replace them with controls that hold.
 3. **Decisions go stale.** An approval, a budget or a review is tied to a
    specific moment and specific arguments. Bind it to both, or it becomes a
    blank check.
+4. **Check and act on the same value.** If the guard and the tool parse a
+   string differently (an IP, a host, a path), the gap between them is a
+   bypass. Canonicalize once and pass the canonical value on.
 
 ```bash
 python -m camps.camp7_north_face --both
 python -m camps.camp8_death_zone --both
-python -m camps.summit          # now 31 attacks
+python -m camps.camp9_ghost_ridge --both
+python -m camps.summit          # now 35 attacks
+python -m expedition.fuzz       # mutate every attack; secured agents must hold
 ```

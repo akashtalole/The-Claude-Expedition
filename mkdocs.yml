@@ -88,6 +88,8 @@ nav:
       - advanced/index.md
       - "Camp 7: The North Face": advanced/camp-7-north-face.md
       - "Camp 8: The Death Zone": advanced/camp-8-death-zone.md
+      - "Camp 9: Ghost Ridge": advanced/camp-9-ghost-ridge.md
+      - "Fuzz your controls": advanced/fuzzing.md
   - Field Guide:
       - field-guide/index.md
       - Start here: field-guide/start-here.md
