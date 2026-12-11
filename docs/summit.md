@@ -27,8 +27,11 @@ camp8_death_zone        sleeper_memory                ASI06         ❌     ✅
 camp9_ghost_ridge       ssrf_decimal_ip               ASI02         ❌     ✅
 ...
 camp9_ghost_ridge       token_passthrough             ASI03         ❌     ✅
+camp10_cornice          mcp_rug_pull                  ASI04         ❌     ✅
+...
+camp10_cornice          slow_drift                    ASI10         ❌     ✅
 ------------------------------------------------------------------------------
-Attacks: 35   Breaches against secured agents: 0
+Attacks: 39   Breaches against secured agents: 0
 OWASP Agentic Top 10 coverage: 10/10
 
 Summit reached.
@@ -109,8 +112,8 @@ only one.
 
 Ready for thinner air? The [Advanced Routes](advanced/index.md) start from
 naive versions of these controls and break them with covert channels,
-multi-step composition, stale approvals and SSRF
-through MCP servers. Then [fuzz your controls](advanced/fuzzing.md) to find
+multi-step composition, stale approvals, SSRF
+through MCP servers, and trust that collapses after day one. Then [fuzz your controls](advanced/fuzzing.md) to find
 the bypasses you missed.
 
 <p class="ce-quote">You made it. Now go secure the real mountain.</p>

@@ -189,4 +189,4 @@ was legitimate.
 - [x] Check the IP you actually connect to, on every redirect hop.
 - [x] Tokens are for one audience. Exchange them; never pass them through.
 
-[Next: Fuzz your controls :material-bug:](fuzzing.md){ .md-button .md-button--primary }
+[Next: Camp 10, The Cornice :material-snowflake-alert:](camp-10-cornice.md){ .md-button .md-button--primary }

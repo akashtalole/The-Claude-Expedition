@@ -7,7 +7,7 @@
     agent runs, the supply chain is a **live** attack surface, not just a
     build-time one.
 
-**Lab:** [Camp 4: Supply Chain Couloir](../camps/camp-4-supply-chain.md)
+**Lab:** [Camp 4: Supply Chain Couloir](../camps/camp-4-supply-chain.md), advanced: [Camp 10](../advanced/camp-10-cornice.md) (`mcp_rug_pull`)
 
 ## Threat mechanics
 

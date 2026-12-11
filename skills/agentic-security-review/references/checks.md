@@ -31,6 +31,7 @@
 - `enableAllProjectMcpServers` is not true; servers opted in explicitly
 - Tool descriptions scanned for hidden instructions and invisible Unicode
 - Plugins, skills, hooks, CLAUDE.md changes reviewed like code
+- Tool definitions hash-pinned in a lockfile and re-verified on `tools/list_changed` (rug pulls happen mid-session)
 
 ## ASI05 Unexpected Code Execution
 - No `eval`/`exec`/`shell=True`/`pickle.loads`/`yaml.load`/string SQL on model output
@@ -47,6 +48,8 @@
 ## ASI07 Insecure Inter-Agent Communication
 - Messages authenticated (mTLS plus signed messages); nonces and timestamps enforced
 - Sender identity not taken from model-written fields
+- Peers resolved by pinned key, not display name; self-signed agent cards rejected
+- Signature covers recipient (`aud`); every receiver checks it; nonce store shared across agents
 - Side effects bound to verified request IDs, idempotent
 - Subagent output treated as untrusted by the parent
 
@@ -64,5 +67,6 @@
 ## ASI10 Rogue Agents
 - Declared behavior profile per agent; anomaly alerts
 - Kill switch (deny every call plus revoke credentials), tested
+- Cumulative per-run limits (distinct records, egress, spend) scoped to the task, not just per-call caps
 - Audit logs tamper-evident and outside the agent's write access
 - Agents can't change their own permissions, hooks or monitoring

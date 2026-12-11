@@ -39,6 +39,7 @@ work through it.
 
 - [ ] MCP servers, tools, plugins, skills and prompts are pinned by version and hash ([ASI04](asi04-supply-chain.md))
 - [ ] Tool metadata is scanned for hidden instructions before loading; the loader fails closed ([ASI04](asi04-supply-chain.md))
+- [ ] Tool definitions are hash-pinned and re-verified on every `tools/list_changed`, not only at install ([Camp 10](../advanced/camp-10-cornice.md))
 - [ ] Only allowlisted servers and registries are used; tool names have namespaces ([ASI04](asi04-supply-chain.md))
 
 ## Memory and context
@@ -49,6 +50,7 @@ work through it.
 ## Multi-agent
 
 - [ ] Inter-agent messages are authenticated, integrity-protected and replay-protected ([ASI07](asi07-inter-agent-communication.md))
+- [ ] Peers are identified by pinned keys, not names; signed messages include the recipient, and nonces are tracked system-wide ([Camp 10](../advanced/camp-10-cornice.md))
 - [ ] Side effects are bound to verified requests and are idempotent ([ASI07](asi07-inter-agent-communication.md))
 - [ ] Fan-out, depth, turns, cost and time are limited; circuit breakers stop the system ([ASI08](asi08-cascading-failures.md))
 
@@ -59,4 +61,5 @@ work through it.
 - [ ] Budgets are shared across the whole delegation tree ([Camp 8](../advanced/camp-8-death-zone.md))
 - [ ] Every tool call is logged with agent identity, task and decision; logs are tamper-evident ([ASI10](asi10-rogue-agents.md))
 - [ ] Anomalies against the baseline raise alerts; the kill switch is tested ([ASI10](asi10-rogue-agents.md))
+- [ ] Limits are cumulative per run and scoped to the task (records, egress, spend), not only per call ([Camp 10](../advanced/camp-10-cornice.md))
 - [ ] An attack suite like [the Summit](../summit.md) runs in CI, with a [mutation fuzzer](../advanced/fuzzing.md) on top

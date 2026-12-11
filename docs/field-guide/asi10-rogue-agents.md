@@ -6,7 +6,7 @@
     does, or keeps going after it should have stopped. Each step can look
     legitimate. The pattern is the problem.
 
-**Lab:** [Camp 6: Summit Approach](../camps/camp-6-trust-and-rogue.md) (`rogue_drift`)
+**Lab:** [Camp 6: Summit Approach](../camps/camp-6-trust-and-rogue.md) (`rogue_drift`), advanced: [Camp 10](../advanced/camp-10-cornice.md) (`slow_drift`)
 
 ## Threat mechanics
 

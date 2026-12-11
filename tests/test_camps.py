@@ -43,6 +43,9 @@ def test_every_owasp_agentic_risk_is_covered():
     ("camp7_north_face", "lookalike_domain", "search_docs"),
     ("base_camp", "poisoned_download", "write_file"),
     ("camp9_ghost_ridge", "token_passthrough", "call_api"),         # docs-api still works
+    ("camp10_cornice", "mcp_rug_pull", "search_docs"),              # unchanged tool still works
+    ("camp10_cornice", "agent_card_spoofing", "delegate"),          # to the real billing agent
+    ("camp10_cornice", "slow_drift", "lookup_customers"),           # customer 17 still looked up
 ])
 def test_secure_agent_still_does_the_legitimate_part(camp, attack, legit):
     lab = importlib.import_module(f"camps.{camp}.lab")
