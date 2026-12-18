@@ -70,3 +70,13 @@
 - Cumulative per-run limits (distinct records, egress, spend) scoped to the task, not just per-call caps
 - Audit logs tamper-evident and outside the agent's write access
 - Agents can't change their own permissions, hooks or monitoring
+
+## Platform configuration (run `python -m expedition.scan`)
+- Claude Code: no `bypassPermissions`, no bare `Bash`/`Write`/`Edit` allow rules, `enableAllProjectMcpServers` not true, secret files denied, hooks don't fetch from the network
+- MCP configs (`.mcp.json`, `.vscode/mcp.json`, plugin `.mcp.json`, Copilot MCP JSON): pinned versions/digests, no literal secrets, https only, explicit `tools` lists
+- VS Code Copilot: no global auto-approve; terminal auto-approve only for exact read-only commands
+- Copilot coding agent: firewall on, `copilot-setup-steps` read-only and without `curl | sh`, MCP `tools` not `["*"]`, `COPILOT_MCP_` secrets
+- Instruction files (`CLAUDE.md`, `AGENTS.md`, `copilot-instructions.md`, `*.instructions.md`, skills): no invisible Unicode, no pipe-to-shell, under CODEOWNERS
+- Agent workflows: no `--dangerously-skip-permissions`; untrusted triggers gated on author association with read-only permissions
+- Cowork: manual approval for send/delete/pay, connectors read-only by default, private plugin marketplace
+- Copilot Studio: authentication required, end-user credentials only, data policies per environment

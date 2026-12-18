@@ -104,6 +104,9 @@ python -m camps.camp1_goal_integrity --both    # side by side
   OWASP agentic risk, with threat mechanics, controls, Claude-specific
   configuration and a review checklist. The workshop is the lab; the guide is
   the manual.
+- **[Agent platforms](field-guide/platforms/index.md)**: hardening guides for
+  Claude Cowork, GitHub Copilot and Microsoft Copilot Studio, and an
+  [agent config scanner](field-guide/platforms/scanner.md) you can run in CI.
 - **[Agentic security review skill](https://github.com/akashtalole/The-Claude-Expedition/tree/main/skills/agentic-security-review)**:
   a Claude Code skill that reviews an agent codebase against the same ten
   risks.

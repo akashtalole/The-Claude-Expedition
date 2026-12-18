@@ -23,12 +23,18 @@ jobs:
         run: python -m camps.summit --json summit.json
       - name: Mutation fuzzer (encoding tricks must not bypass controls)
         run: python -m expedition.fuzz
+      - name: Agent config scan (this repo's own agent configs)
+        run: >-
+          python -m expedition.scan . --exclude examples/agent-configs/vulnerable
+          --sarif agent-config-scan.sarif
       - name: Upload summit report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: summit-report
-          path: summit.json
+          path: |
+            summit.json
+            agent-config-scan.sarif
 
   docs:
     runs-on: ubuntu-latest

@@ -1,0 +1,10 @@
+{
+  // Approve per call. Only exact, read-only commands run without asking.
+  "chat.tools.terminal.autoApprove": {
+    "npm test": true,
+    "git status": true,
+    "rm": false,
+    "curl": false,
+    "git push": false
+  }
+}

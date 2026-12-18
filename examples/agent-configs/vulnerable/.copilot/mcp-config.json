@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "sentry": {
+      "type": "local",
+      "command": "npx",
+      "args": ["@sentry/mcp-server@latest"],
+      "tools": ["*"],
+      "env": {"SENTRY_ACCESS_TOKEN": "${COPILOT_MCP_SENTRY_ACCESS_TOKEN}"}
+    }
+  }
+}
