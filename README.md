@@ -79,6 +79,25 @@ signals and a review checklist, plus a
 [hardening guide for Claude Code and the Agent SDK](https://akashtalole.github.io/The-Claude-Expedition/field-guide/claude-code-hardening/)
 and a [production baseline checklist](https://akashtalole.github.io/The-Claude-Expedition/field-guide/checklist/).
 
+[Agent platform guides](https://akashtalole.github.io/The-Claude-Expedition/field-guide/platforms/)
+cover Claude Cowork, GitHub Copilot (VS Code agent mode and the coding agent)
+and Microsoft Copilot Studio.
+
+## Agent config scanner
+
+Scan any repository's agent configuration (Claude Code settings, `.mcp.json`,
+Cowork and Claude Code plugins, VS Code Copilot settings, Copilot coding agent
+setup steps, `AGENTS.md` and other instruction files, agent workflows):
+
+```bash
+python -m expedition.scan path/to/repo --sarif agent-config-scan.sarif
+python -m expedition.scan examples/agent-configs/vulnerable   # 28 findings
+python -m expedition.scan examples/agent-configs/hardened     # clean
+```
+
+It is also a GitHub Action (`uses: akashtalole/The-Claude-Expedition@<sha>`).
+See the [scanner guide](https://akashtalole.github.io/The-Claude-Expedition/field-guide/platforms/scanner/).
+
 ## Agentic security review skill
 
 Copy `skills/agentic-security-review` into `.claude/skills/` in any project.

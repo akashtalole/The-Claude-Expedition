@@ -140,9 +140,56 @@ The parent should treat what subagents return as untrusted data ([ASI07](asi07-i
 
 ## Managed settings (organizations)
 
-Administrators can deploy managed settings that users and projects can't
-override: deny rules, required hooks, MCP server allowlists, and turning off
-bypass mode. Use them for the controls that must hold on every machine.
+Administrators deploy managed settings that users and projects can't
+override. They sit at the top of the precedence order: managed, then command
+line, then `.claude/settings.local.json`, then `.claude/settings.json`, then
+`~/.claude/settings.json`. Arrays such as `permissions.deny` **merge** across
+files, so a project can add rules but can't remove yours.
+
+| File | Path |
+|---|---|
+| macOS | `/Library/Application Support/ClaudeCode/managed-settings.json` |
+| Linux and WSL | `/etc/claude-code/managed-settings.json` |
+| Windows | `C:\Program Files\ClaudeCode\managed-settings.json` |
+
+Drop-in files in `managed-settings.d/*.json` are merged after it, and settings
+can also be delivered by MDM, Windows policy or from claude.ai.
+
+```json title="managed-settings.json"
+{
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(~/.ssh/**)", "Read(~/.aws/**)"]
+  },
+  "allowManagedHooksOnly": true,
+  "allowedMcpServers": [
+    {"serverName": "github-readonly"},
+    {"serverUrl": "https://mcp.acme.example/*"}
+  ],
+  "allowManagedMcpServersOnly": true,
+  "sandbox": {
+    "enabled": true,
+    "network": {"allowedDomains": ["registry.npmjs.org", "docs.acme.example"]}
+  }
+}
+```
+
+| Key | Effect |
+|---|---|
+| `permissions.disableBypassPermissionsMode: "disable"` | Nobody can switch to `bypassPermissions` (`--dangerously-skip-permissions`) |
+| `allowManagedPermissionRulesOnly: true` | Ignore allow/ask/deny rules from user and project files |
+| `allowManagedHooksOnly: true` | Block user, project, local and plugin hooks |
+| `allowedMcpServers` + `allowManagedMcpServersOnly: true` | Only listed MCP servers (by `serverName`, `serverCommand` or `serverUrl`) can run. An empty list allows none |
+| `deniedMcpServers` | Block specific servers |
+| `sandbox.enabled`, `sandbox.network.allowedDomains`, `sandbox.filesystem.denyRead` | Enforce the OS-level Bash sandbox and its limits |
+
+Note that `bypassPermissions` and `auto` as `defaultMode` are honored only
+from user or managed settings, not from a repository's `.claude/settings.json`.
+
+!!! tip "Scan the repository side"
+    Managed settings cover the machine. Run
+    [`python -m expedition.scan`](platforms/scanner.md) in CI to catch risky
+    project settings, MCP configs and instruction files before they merge.
 
 ## Monitoring
 

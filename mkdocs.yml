@@ -105,5 +105,11 @@ nav:
       - "ASI09 Human-Agent Trust Exploitation": field-guide/asi09-human-agent-trust.md
       - "ASI10 Rogue Agents": field-guide/asi10-rogue-agents.md
       - Hardening Claude Code & the Agent SDK: field-guide/claude-code-hardening.md
+      - Agent platforms:
+          - field-guide/platforms/index.md
+          - Claude Cowork: field-guide/platforms/claude-cowork.md
+          - GitHub Copilot: field-guide/platforms/github-copilot.md
+          - Microsoft Copilot Studio: field-guide/platforms/copilot-studio.md
+          - Agent config scanner: field-guide/platforms/scanner.md
       - Baseline checklist: field-guide/checklist.md
   - Contributing: contributing.md

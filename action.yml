@@ -1,0 +1,42 @@
+name: Agent config scan
+description: >-
+  Scan a repository's AI agent configuration (Claude Code, Cowork plugins,
+  GitHub Copilot, AGENTS.md, agent workflows) for risky settings, mapped to
+  the OWASP Top 10 for Agentic Applications.
+branding:
+  icon: shield
+  color: orange
+inputs:
+  path:
+    description: Directory to scan.
+    default: "."
+  fail-on:
+    description: Fail if any finding is at least this severe (low, medium, high).
+    default: high
+  exclude:
+    description: Space-separated globs to skip.
+    default: ""
+  sarif:
+    description: Where to write SARIF output (for github/codeql-action/upload-sarif).
+    default: agent-config-scan.sarif
+outputs:
+  sarif:
+    description: Path of the SARIF file.
+    value: ${{ inputs.sarif }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        EXCLUDE: ${{ inputs.exclude }}
+        SARIF: ${{ inputs.sarif }}
+      run: |
+        args=()
+        for g in $EXCLUDE; do args+=(--exclude "$g"); done
+        PYTHONPATH="$GITHUB_ACTION_PATH" python -m expedition.scan "$SCAN_PATH" \
+          --fail-on "$FAIL_ON" --sarif "$SARIF" "${args[@]}"

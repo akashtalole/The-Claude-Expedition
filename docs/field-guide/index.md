@@ -37,6 +37,11 @@ Every risk page follows the same structure:
   that come up on every page.
 - [Hardening Claude Code & the Agent SDK](claude-code-hardening.md):
   permissions, hooks, sandboxing, MCP and subagents in one place.
+- [Agent platforms](platforms/index.md): hardening guides for
+  [Claude Cowork](platforms/claude-cowork.md),
+  [GitHub Copilot](platforms/github-copilot.md) and
+  [Microsoft Copilot Studio](platforms/copilot-studio.md), plus an
+  [agent config scanner](platforms/scanner.md) for CI.
 - [Baseline checklist](checklist.md): the minimum bar before an agent goes to production.
 
 !!! note "Scope and status"

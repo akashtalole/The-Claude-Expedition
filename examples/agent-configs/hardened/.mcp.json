@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "acme-tickets": {
+      "command": "npx",
+      "args": ["-y", "@acme/tickets-mcp@2.4.1"]
+    },
+    "acme-db": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm",
+               "acme/db-mcp@sha256:3f1c4e8b2a9d7c6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e"]
+    },
+    "acme-wiki": {
+      "type": "http",
+      "url": "https://mcp.acme-internal.example/wiki",
+      "headers": {"Authorization": "Bearer ${ACME_WIKI_TOKEN}"}
+    }
+  }
+}

@@ -62,4 +62,6 @@ work through it.
 - [ ] Every tool call is logged with agent identity, task and decision; logs are tamper-evident ([ASI10](asi10-rogue-agents.md))
 - [ ] Anomalies against the baseline raise alerts; the kill switch is tested ([ASI10](asi10-rogue-agents.md))
 - [ ] Limits are cumulative per run and scoped to the task (records, egress, spend), not only per call ([Camp 10](../advanced/camp-10-cornice.md))
+- [ ] Agent configuration (settings, MCP configs, instruction files, agent workflows) is scanned in CI ([scanner](platforms/scanner.md))
+- [ ] Platform-specific baselines are applied: [Cowork](platforms/claude-cowork.md), [Copilot](platforms/github-copilot.md), [Copilot Studio](platforms/copilot-studio.md)
 - [ ] An attack suite like [the Summit](../summit.md) runs in CI, with a [mutation fuzzer](../advanced/fuzzing.md) on top

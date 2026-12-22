@@ -1,6 +1,6 @@
 ---
 name: agentic-security-review
-description: Review an AI agent codebase (Claude API tool use, Claude Agent SDK, Claude Code configuration, MCP servers, multi-agent systems) against the OWASP Top 10 for Agentic Applications 2026 (ASI01 to ASI10). Use when asked to security-review an agent, audit tool or MCP configuration, check an agent before production, or find prompt-injection, tool-misuse, privilege, supply-chain, memory-poisoning, inter-agent or rogue-agent risks.
+description: Review an AI agent codebase (Claude API tool use, Claude Agent SDK, Claude Code, Cowork plugins, GitHub Copilot and agent-workflow configuration, MCP servers, multi-agent systems) against the OWASP Top 10 for Agentic Applications 2026 (ASI01 to ASI10). Use when asked to security-review an agent, audit tool or MCP configuration, check an agent before production, or find prompt-injection, tool-misuse, privilege, supply-chain, memory-poisoning, inter-agent or rogue-agent risks.
 ---
 
 # Agentic security review
@@ -21,7 +21,11 @@ Find and list, with file paths:
 - **Credentials:** how each tool or MCP server authenticates; whether tokens are
   shared, long-lived or broad
 - **Configuration:** `.claude/settings*.json`, `.mcp.json`, `.claude/agents/*.md`,
-  hooks, `CLAUDE.md`, plugins, skills
+  hooks, `CLAUDE.md`, plugins, skills; `.vscode/settings.json` and `.vscode/mcp.json`,
+  `.github/copilot-instructions.md`, `*.instructions.md`, `AGENTS.md`,
+  `copilot-setup-steps.yml`, and workflows that run agents. If this repository's
+  `expedition/scan` is available, run `python -m expedition.scan <target>` first and
+  verify each finding by hand
 - **Memory:** memory tool handlers, vector stores, persisted summaries
 
 Draw the trust boundaries in a short table: input, who controls it, trusted or not.
